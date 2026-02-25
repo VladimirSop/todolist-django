@@ -1,0 +1,38 @@
+# Виртуальное окружение
+venv/
+env/
+ENV/
+
+# База данных
+*.sqlite3
+*.db
+
+# Файлы Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Django
+staticfiles/
+media/
+*.log
+local_settings.py
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Secrets
+.env
+*.env
+db.sqlite3
