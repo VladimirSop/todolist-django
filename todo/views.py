@@ -20,20 +20,20 @@ def task_list(request):
 
 
 def task_create(request):
-    print("Метод запроса:", request.method)  # ОТЛАДКА
+    print("Метод запроса:", request.method)
 
     if request.method == 'POST':
-        print("POST данные:", request.POST)  # ОТЛАДКА - посмотрим, что приходит
+        print("POST данные:", request.POST)  # смотрел что тут происходит
         form = TaskForm(request.POST)
-        print("Форма создана, валидна?", form.is_valid())  # ОТЛАДКА
-        print("Ошибки формы:", form.errors)  # ОТЛАДКА - если есть ошибки, увидим
+        print("Форма создана, валидна?", form.is_valid())
+        print("Ошибки формы:", form.errors)
 
         if form.is_valid():
             task = form.save()
-            print("Задача сохранена! ID:", task.id)  # ОТЛАДКА
+            print("Задача сохранена! ID:", task.id)
             return redirect('task_list')
         else:
-            print("Форма невалидна!")  # ОТЛАДКА
+            print("Форма невалидна!")
     else:
         form = TaskForm()
         print("GET запрос - показываем пустую форму")  # ОТЛАДКА
